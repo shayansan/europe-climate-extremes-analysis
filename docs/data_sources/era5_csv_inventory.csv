@@ -1,0 +1,7 @@
+source,location,period,type,committed_csv,can_plot_real_august,notes
+PR #35,feature/era5-pipeline-cli,2020-08,ERA5 Tmax monthly pilot,no,after exporting from SQL or NetCDF,"31 days; 22904 grid cells; provisional candidate_v2 mask"
+PR #34,feature/area-weighted-temperature,2020-07,ERA5 Tmax preliminary processing,no,after generating July CSV,"Different geographical mask; do not combine with August"
+PR #31,feature/data-handoff,2020-07,SQL query only,no,no,"SELECT query for dataset_id=1; not a data dump"
+PR #35 SQL handoff,feature/era5-pipeline-cli,2020-08,SQL query only,no,no,"SELECT query for dataset_id=2; not a data dump"
+PR #36 example,feature/statistical-methods-web,1996-2025,synthetic teaching data,yes,no,"sample_heat_indicators.csv; not measured ERA5"
+Legacy master,master,1940 and 2026,four-row summary,yes,no,"european_heat_summary_july_2020.csv; not an August daily series"
