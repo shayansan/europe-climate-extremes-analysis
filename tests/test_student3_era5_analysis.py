@@ -239,20 +239,33 @@ class Student3Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'more than'):
             self.run_analysis(grid, reference_daily=wrong_ref)
 
-    def test_repo_synthetic_teaching_csv_is_read_correctly(self):
-        # Obtained from GitHub feature/statistical-methods-web, PR #36.
-        fixture = BASE / 'github_sample_heat_indicators_SYNTHETIC.csv'
+    def test_committed_synthetic_fixture_statistics(self):
+        # The fixture already in this branch, not the deleted PR #36 example.
+        fixture = BASE / 'SYNTHETIC_august_2020_daily.csv'
         sample = pd.read_csv(fixture)
-        self.assertEqual(len(sample), 30)
-        self.assertEqual(sample['year'].min(), 1996)
-        self.assertEqual(sample['year'].max(), 2025)
-        result = describe_values(sample['sample_summer_mean_tmax_c'])
-        numbers = sample['sample_summer_mean_tmax_c'].tolist()
+        self.assertEqual(len(sample), 31)
+        numbers = sample['weighted_mean_tmax_c'].tolist()
+        result = describe_values(numbers)
         self.assertAlmostEqual(result['mean'], statistics.mean(numbers), places=12)
         self.assertAlmostEqual(result['median'], statistics.median(numbers), places=12)
         self.assertAlmostEqual(result['std'], statistics.stdev(numbers), places=12)
-        self.assertEqual(result['count'], 30)
-        self.assertFalse({'date', 'weighted_mean_tmax_c'}.issubset(sample.columns))
+
+    def test_real_pr35_august_daily_fixture(self):
+        # Real 31-day August 2020 summary from PR #35.
+        fixture = BASE / 'fixtures' / 'era5_tmax_daily_europe_2020_08.csv'
+        self.assertTrue(fixture.exists())
+        report = run_pipeline(fixture, self.path / 'real_results',
+                              expected_cells=22904, area_label='candidate_v2')
+        self.assertEqual(report['clean_rows'], 31)
+        self.assertEqual(report['rejected_rows'], 0)
+        self.assertEqual(report['number_of_complete_months'], 1)
+        self.assertEqual(report['number_of_complete_years'], 0)
+        cleaned = pd.read_csv(self.path / 'real_results' / 'cleaned_daily_tmax.csv')
+        self.assertEqual(set(cleaned['valid_cells']), {22904})
+        self.assertAlmostEqual(cleaned['weighted_mean_tmax_c'].mean(), 22.769, places=3)
+        self.assertAlmostEqual(cleaned['maximum_tmax_c'].max(), 42.454, places=3)
+        self.assertEqual(cleaned['date'].iloc[0], '2020-08-01')
+        self.assertEqual(cleaned['date'].iloc[-1], '2020-08-31')
 
 
 if __name__ == '__main__':
