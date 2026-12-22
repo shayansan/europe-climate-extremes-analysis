@@ -31,13 +31,13 @@ The script uses only Pandas, NumPy and Python standard-library modules.
 
 ## Example A — PR #35's August 2020 daily summary
 
-Student 1 must first supply the **real** file `data/processed/tmax_2020_08_candidate_v2.csv`.
+The real daily CSV is now published in PR #35 (9 December 2026) at `data/shared/era5/pilot_2020_08/era5_tmax_daily_europe_2020_08.csv`, on branch `feature/era5-pipeline-cli`.
 
 Run from the root of your GitHub project:
 
 ```bash
 python src/data_processing/student3_era5_analysis.py \
-  --input data/processed/tmax_2020_08_candidate_v2.csv \
+  --input data/shared/era5/pilot_2020_08/era5_tmax_daily_europe_2020_08.csv \
   --format daily \
   --area-label candidate_v2 \
   --expected-cells 22904 \
@@ -58,7 +58,7 @@ python src/data_processing/student3_era5_analysis.py \
   --format grid \
   --area-label candidate_v2 \
   --expected-cells 22904 \
-  --reference-daily data/processed/tmax_2020_08_candidate_v2.csv \
+  --reference-daily data/shared/era5/pilot_2020_08/era5_tmax_daily_europe_2020_08.csv \
   --output-dir data/processed/student3_august2020_grid
 ```
 
@@ -130,3 +130,10 @@ The tests include validation of calculations against the real **GitHub file** `s
 - `docs/methodology/student3_era5_processing.md` — this document
 
 Related GitHub work: PRs [#35](https://github.com/shayansan/europe-climate-extremes-analysis/pull/35), [#37](https://github.com/shayansan/europe-climate-extremes-analysis/pull/37) and [#38](https://github.com/shayansan/europe-climate-extremes-analysis/pull/38); issues [#10](https://github.com/shayansan/europe-climate-extremes-analysis/issues/10), [#11](https://github.com/shayansan/europe-climate-extremes-analysis/issues/11), [#12](https://github.com/shayansan/europe-climate-extremes-analysis/issues/12).
+
+
+## December 22, 2026: Real ERA5 update
+
+The 31-day August 2020 CSV was published in PR #35 on December 9, 2026. **It is on PR #35's feature branch, not yet main**. Student 3's code has been run successfully against the published daily CSV, accepting all 31 observations with zero rejections. Mean regional weighted daily Tmax: **22.768774 °C**, median **22.338 °C**, sample standard deviation **1.471262 °C**, highest grid-cell Tmax **42.454 °C**, complete August month but no complete year. The test suite now uses the real 31-day fixture and no longer expects the previously deleted synthetic PR #36 CSV.
+
+The full 710,024-row compressed grid-cell file is also published at `data/shared/era5/pilot_2020_08/era5_tmax_grid_europe_2020_08.csv.gz` in PR #35; to validate grid-level outputs, run the script with `--format grid --expected-cells 22904 --area-label candidate_v2 --reference-daily data/shared/era5/pilot_2020_08/era5_tmax_daily_europe_2020_08.csv`. This compressed-file validation is still required; no physical land-sea mask is finalized.
