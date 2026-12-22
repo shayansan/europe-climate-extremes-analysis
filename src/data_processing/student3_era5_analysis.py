@@ -408,6 +408,8 @@ def run_pipeline(input_path, output_dir, input_format="auto", area_label="unconf
         },
         "number_of_complete_months": int(monthly["time_complete"].sum()),
         "number_of_complete_years": int(annual["time_complete"].sum()),
+        "number_of_ready_months": int(monthly["ready_for_period_analysis"].fillna(False).sum()),
+        "number_of_ready_years": int(annual["ready_for_period_analysis"].fillna(False).sum()),
         "method": "latitude cosine area weighting for grid input; no reweighting for already weighted daily summaries",
         "warnings": [
             "Study-area identity is user supplied; this script does not apply or validate a Europe land mask.",
