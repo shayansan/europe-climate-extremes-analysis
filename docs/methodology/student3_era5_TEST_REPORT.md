@@ -38,3 +38,13 @@ Generated **710,024 fictitious grid-cell rows** (22,904 cells × 31 dates). Run 
 The connected GitHub repository does **not** contain the complete real August 2020 CSV. Real-data validation is pending the contributor's processed CSV / MySQL export described in PR #35 / PR #38. The GitHub-sourced test file in this package is intentionally named `github_sample_heat_indicators_SYNTHETIC.csv` to prevent confusion.
 
 The scientific geographic `candidate_v2` mask is provisional, and the script does not check the mask geometry itself.
+
+
+## Update — December 22, 2026
+
+- The test referencing the deleted `github_sample_heat_indicators_SYNTHETIC.csv` was replaced with a test using the synthetic August fixture already present in the branch.
+- Added a test against the **real published PR #35 August 2020 daily summary** (31 valid days, 22,904 cells per day, mean 22.769 °C, max grid-cell Tmax 42.454 °C).
+- **17 analysis tests passed locally** with the updated fixture and script.
+- All 31 real daily records were accepted by Pandas with zero rejected records, one complete month, and no complete year.
+- The 710,024-row real grid-level compressed CSV still requires an end-to-end rerun to validate coordinates and per-day weighting independently.
+- Methodology and plotting outputs should be treated as provisional pending approval of the `candidate_v2` European study-area mask.
